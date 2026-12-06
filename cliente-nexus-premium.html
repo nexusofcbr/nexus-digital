@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#080808">
+<title>Portal do Cliente | NEXUS DIGITAL</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+:root{color-scheme:dark;--bg:#080808;--panel:#111;--panel2:#151515;--line:#292929;--muted:#929292;--white:#f5f5f5;--soft:#cfcfcf}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 70% -25%,#292929 0,transparent 42%),var(--bg);color:var(--white);font:14px Inter,Arial,sans-serif;min-height:100vh}
+button,input{font:inherit}button{cursor:pointer}a{color:inherit;text-decoration:none}
+.hidden{display:none!important}.muted{color:var(--muted);line-height:1.7}.eyebrow{font-size:10px;letter-spacing:2.8px;color:#999;text-transform:uppercase}
+.brand{font-weight:900;letter-spacing:3px;font-size:19px;line-height:1.05}.brand small{display:block;color:#888;font-size:9px;letter-spacing:3px;margin-top:7px}
+.auth-wrap{width:min(480px,92vw);margin:7vh auto}.auth-card{padding:30px;background:linear-gradient(145deg,#171717,#0c0c0c);border:1px solid #333;border-radius:18px;box-shadow:0 25px 80px #0008}.auth-card h1{font-size:34px;letter-spacing:-1.5px;margin:22px 0 8px}.auth-card p{line-height:1.7}
+.tabs{display:flex;gap:8px;margin:22px 0}.tabs button{flex:1;background:#171717;border:1px solid #3b3b3b;color:#ccc;padding:13px;border-radius:9px;font-weight:700}.tabs button.active{background:#f1f1f1;color:#080808}
+label{display:block;color:#bbb;font-size:12px;margin:14px 0 7px}input{width:100%;padding:14px;background:#090909;border:1px solid #3a3a3a;border-radius:9px;color:#fff;outline:none}input:focus{border-color:#aaa}
+.btn{border:1px solid #eee;background:#eee;color:#080808;padding:13px 16px;border-radius:9px;font-weight:800}.btn:disabled{opacity:.55;cursor:wait}.btn.full{width:100%;margin-top:18px}.btn.ghost{background:#151515;color:#eee;border-color:#444}.error,.success{padding:12px;border-radius:8px;margin-top:14px;line-height:1.5;display:none}.error{border:1px solid #854b4b;color:#ffbcbc}.success{border:1px solid #426c4b;color:#b9efc3}.tiny{font-size:11px;color:#888;line-height:1.6}
+.shell{min-height:100vh;display:grid;grid-template-columns:250px minmax(0,1fr)}.sidebar{position:sticky;top:0;height:100vh;padding:26px 18px;border-right:1px solid var(--line);background:#0b0b0bf2;display:flex;flex-direction:column;z-index:5}
+.side-brand{padding:0 10px 25px;border-bottom:1px solid var(--line)}.side-label{font-size:9px;letter-spacing:2px;color:#777;margin:27px 10px 10px}
+.nav{display:flex;align-items:center;gap:12px;width:100%;border:1px solid transparent;background:transparent;color:#aaa;padding:12px 13px;border-radius:9px;text-align:left;margin:3px 0;font-size:13px}.nav:hover{background:#171717;color:white}.nav.active{background:#eee;color:#090909;font-weight:800}
+.nav .ico{width:19px;text-align:center;font-size:15px}.side-bottom{margin-top:auto;border-top:1px solid var(--line);padding:17px 8px 0}.user-mini{font-size:11px;color:#aaa;overflow-wrap:anywhere;margin-bottom:12px}
+.main{min-width:0;padding:30px clamp(18px,4vw,55px) 60px;max-width:1500px;width:100%;margin:auto}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:15px;padding-bottom:22px;border-bottom:1px solid var(--line)}.top-actions{display:flex;gap:9px;align-items:center}.icon-btn{border:1px solid #333;background:#121212;color:#ddd;padding:10px 13px;border-radius:9px}
+.page-head{display:flex;justify-content:space-between;gap:20px;align-items:flex-end;margin:30px 0 23px}.page-head h1{font-size:clamp(30px,4vw,45px);letter-spacing:-1.8px;margin:8px 0}.page-head p{margin:0;max-width:620px}
+.grid{display:grid;gap:14px}.stats{grid-template-columns:repeat(3,minmax(0,1fr));margin:20px 0}.stat,.card{background:linear-gradient(145deg,#151515,#0d0d0d);border:1px solid var(--line);border-radius:14px;padding:20px;min-width:0}.stat .label{font-size:12px;color:#999}.stat strong{display:block;font-size:32px;letter-spacing:-1px;margin-top:10px}.stat small{display:block;color:#777;margin-top:6px}
+.two{grid-template-columns:minmax(0,1.25fr) minmax(260px,.75fr)}.card-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:12px}.card h2{font-size:17px;margin:0}.sub{font-size:12px;color:#888;line-height:1.6;margin:7px 0 15px}
+.list-item{display:flex;justify-content:space-between;gap:14px;align-items:center;padding:15px 0;border-top:1px solid #292929}.list-item:first-child{border-top:0}.list-main{min-width:0}.list-main b{display:block;font-size:13px;overflow-wrap:anywhere}.list-main small{display:block;color:#888;margin-top:6px;font-size:11px;line-height:1.5}
+.pill{border:1px solid #454545;border-radius:30px;padding:6px 10px;font-size:10px;color:#ddd;white-space:nowrap;height:max-content}.empty{padding:22px 0;color:#888;line-height:1.7}.empty b{color:#ddd;display:block;margin-bottom:5px}
+.progress{height:5px;background:#282828;border-radius:8px;overflow:hidden;margin-top:12px}.progress span{display:block;height:100%;background:#eee;border-radius:8px}
+.profile-grid{grid-template-columns:1fr 1fr}.profile-field{padding:14px;border:1px solid #292929;border-radius:10px}.profile-field small{color:#888;display:block;margin-bottom:7px}.profile-field b{overflow-wrap:anywhere}
+.notice{border:1px solid #383838;background:#121212;border-radius:11px;padding:15px;color:#aaa;font-size:12px;line-height:1.7;margin-top:15px}
+.mobile-head{display:none}.footer{margin-top:40px;padding-top:20px;border-top:1px solid #252525;color:#666;font-size:10px;letter-spacing:1px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+@media(max-width:900px){.shell{grid-template-columns:1fr}.sidebar{position:sticky;top:0;height:auto;padding:12px 14px;border-right:0;border-bottom:1px solid var(--line);display:block}.side-brand{display:flex;justify-content:space-between;align-items:center;padding:0 4px 10px}.side-brand .brand small{margin-top:3px}.side-label,.side-bottom{display:none}.nav-wrap{display:flex;overflow-x:auto;gap:5px;padding-top:8px}.nav{width:auto;white-space:nowrap;padding:10px 12px;margin:0}.main{padding-top:18px}.two{grid-template-columns:1fr}}
+@media(max-width:560px){.main{padding-left:14px;padding-right:14px}.topbar{align-items:flex-start}.stats{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}.stat{padding:13px 10px}.stat strong{font-size:24px}.stat .label{font-size:10px}.stat small{font-size:9px}.page-head{display:block;margin-top:24px}.page-head .pill{display:inline-block;margin-top:12px}.card{padding:16px}.profile-grid{grid-template-columns:1fr}.auth-card{padding:22px}.auth-card h1{font-size:29px}}
+</style>
+</head>
+<body>
+<section id="auth" class="auth-wrap">
+  <div class="auth-card">
+    <div class="brand">NEXUS<span style="color:#888">.</span><small>PORTAL DO CLIENTE</small></div>
+    <div class="eyebrow" style="margin-top:30px">ACESSO EXCLUSIVO E SEGURO</div>
+    <h1>Seu projeto.<br><span style="color:#999">Sua central.</span></h1>
+    <p class="muted">Acompanhe solicitações e projetos da NEXUS DIGITAL em um só lugar.</p>
+    <div class="tabs"><button id="tabLogin" class="active" type="button">Entrar</button><button id="tabSignup" type="button">Criar conta</button></div>
+    <form id="authForm">
+      <label for="email">E-mail utilizado no briefing</label><input id="email" type="email" autocomplete="email" required>
+      <label for="password">Senha</label><input id="password" type="password" minlength="8" autocomplete="current-password" required>
+      <button class="btn full" id="authSubmit" type="submit">ENTRAR NO PORTAL ↗</button>
+    </form>
+    <div id="authError" class="error"></div><div id="authSuccess" class="success"></div>
+    <p class="tiny">Use o mesmo e-mail informado no briefing. Nunca compartilhe sua senha. Se a confirmação de e-mail estiver ativada, confirme o cadastro antes de entrar.</p>
+    <a href="./" class="tiny">← Voltar ao site NEXUS DIGITAL</a>
+  </div>
+</section>
+
+<div id="app" class="shell hidden">
+  <aside class="sidebar">
+    <div class="side-brand"><div class="brand">NEXUS<span style="color:#888">.</span><small>CLIENT EXPERIENCE</small></div></div>
+    <div class="side-label">ESPAÇO DO CLIENTE</div>
+    <div class="nav-wrap">
+      <button class="nav active" data-page="overview"><span class="ico">⌂</span>Visão geral</button>
+      <button class="nav" data-page="projects"><span class="ico">▦</span>Meus projetos</button>
+      <button class="nav" data-page="requests"><span class="ico">▤</span>Solicitações</button>
+      <button class="nav" data-page="account"><span class="ico">◎</span>Minha conta</button>
+    </div>
+    <div class="side-label">OUTRAS ÁREAS</div>
+    <div class="nav-wrap">
+      <button class="nav" data-page="messages"><span class="ico">✉</span>Mensagens <span class="pill">EM BREVE</span></button>
+      <button class="nav" data-page="billing"><span class="ico">▧</span>Financeiro <span class="pill">EM BREVE</span></button>
+      <button class="nav" data-page="files"><span class="ico">▱</span>Arquivos <span class="pill">EM BREVE</span></button>
+    </div>
+    <div class="side-bottom"><div class="user-mini" id="sideEmail"></div><button class="nav" id="logout"><span class="ico">↪</span>Sair da conta</button></div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <div><div class="eyebrow">NEXUS DIGITAL / CLIENTE</div><div class="muted" style="font-size:12px">Seu espaço de acompanhamento</div></div>
+      <div class="top-actions"><button class="icon-btn" id="refresh">↻ Atualizar</button><button class="icon-btn" id="logoutTop">Sair ↗</button></div>
+    </header>
+
+    <section id="page-overview" class="page">
+      <div class="page-head"><div><div class="eyebrow">PAINEL PRINCIPAL</div><h1>Olá, <span id="clientName">cliente</span>.</h1><p class="muted">Aqui está um resumo do que acontece com seus pedidos e projetos.</p></div><span class="pill">CONTA AUTENTICADA</span></div>
+      <div class="grid stats">
+        <div class="stat"><span class="label">Solicitações</span><strong id="leadCount">—</strong><small>Briefings registrados</small></div>
+        <div class="stat"><span class="label">Projetos</span><strong id="projectCount">—</strong><small>Vinculados à sua conta</small></div>
+        <div class="stat"><span class="label">Em andamento</span><strong id="activeCount">—</strong><small>Projetos não concluídos</small></div>
+      </div>
+      <div class="grid two">
+        <div class="card"><div class="card-head"><h2>Atividade recente</h2><span class="pill">ATUALIZADO ONLINE</span></div><p class="sub">Últimas movimentações dos seus registros.</p><div id="recentList"><div class="empty">Carregando informações...</div></div></div>
+        <div class="card"><div class="card-head"><h2>Acesso rápido</h2></div><p class="sub">Navegue pelas principais áreas do seu portal.</p>
+          <button class="nav" data-page="projects">▦ &nbsp; Consultar meus projetos</button>
+          <button class="nav" data-page="requests">▤ &nbsp; Ver minhas solicitações</button>
+          <button class="nav" data-page="account">◎ &nbsp; Conferir meus dados</button>
+          <div class="notice">As atualizações aparecem aqui quando a equipe registra as informações no sistema.</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="page-projects" class="page hidden">
+      <div class="page-head"><div><div class="eyebrow">ACOMPANHAMENTO</div><h1>Meus projetos.</h1><p class="muted">Consulte os projetos associados ao e-mail da sua conta.</p></div></div>
+      <div class="card"><div id="projectsList"><div class="empty">Carregando projetos...</div></div></div>
+    </section>
+
+    <section id="page-requests" class="page hidden">
+      <div class="page-head"><div><div class="eyebrow">BRIEFINGS E PEDIDOS</div><h1>Minhas solicitações.</h1><p class="muted">Histórico dos briefings enviados para a NEXUS DIGITAL.</p></div></div>
+      <div class="card"><div id="leadsList"><div class="empty">Carregando solicitações...</div></div></div>
+    </section>
+
+    <section id="page-account" class="page hidden">
+      <div class="page-head"><div><div class="eyebrow">PERFIL E SEGURANÇA</div><h1>Minha conta.</h1><p class="muted">Informações da sessão autenticada.</p></div></div>
+      <div class="card"><div class="grid profile-grid">
+        <div class="profile-field"><small>E-mail da conta</small><b id="accountEmail">—</b></div>
+        <div class="profile-field"><small>Identificação</small><b>Cliente NEXUS DIGITAL</b></div>
+        <div class="profile-field"><small>Situação da sessão</small><b>Autenticada</b></div>
+        <div class="profile-field"><small>Conta criada em</small><b id="accountCreated">—</b></div>
+      </div><div class="notice">Por segurança, a senha não é exibida neste portal. Para alterar ou recuperar sua senha, utilize o fluxo de recuperação do Supabase ou solicite suporte à equipe.</div><button class="btn ghost" id="accountLogout" style="margin-top:18px">ENCERRAR SESSÃO</button></div>
+    </section>
+
+    <section id="page-messages" class="page hidden">
+      <div class="page-head"><div><div class="eyebrow">COMUNICAÇÃO</div><h1>Mensagens.</h1><p class="muted">Central de comunicação com a equipe.</p></div><span class="pill">EM BREVE</span></div>
+      <div class="card"><div class="empty"><b>Central de mensagens em preparação</b>Esta área visual já está organizada, mas o envio e recebimento de mensagens ainda não está conectado ao painel administrativo. Não há conversas fictícias sendo exibidas.</div></div>
+    </section>
+    <section id="page-billing" class="page hidden">
+      <div class="page-head"><div><div class="eyebrow">GESTÃO FINANCEIRA</div><h1>Financeiro.</h1><p class="muted">Orçamentos e pagamentos do seu projeto.</p></div><span class="pill">EM BREVE</span></div>
+      <div class="card"><div class="empty"><b>Área financeira em preparação</b>Os valores e pagamentos só serão exibidos quando a integração financeira estiver configurada. Nenhum valor foi presumido.</div></div>
+    </section>
+    <section id="page-files" class="page hidden">
+      <div class="page-head"><div><div class="eyebrow">CENTRAL DE ENTREGAS</div><h1>Arquivos.</h1><p class="muted">Materiais e documentos dos seus projetos.</p></div><span class="pill">EM BREVE</span></div>
+      <div class="card"><div class="empty"><b>Central de arquivos em preparação</b>O envio e download de arquivos ainda precisa ser integrado ao armazenamento e ao painel da equipe.</div></div>
+    </section>
+    <footer class="footer"><span>© NEXUS DIGITAL · PORTAL DO CLIENTE</span><span>ESTRATÉGIA · DESIGN · TECNOLOGIA</span></footer>
+  </main>
+</div>
+
+<script>
+const SUPABASE_URL='https://vimablnzeinhefmnyrms.supabase.co';
+const SUPABASE_KEY='sb_publishable_m-W-oeVybFAF71P-CmBvdA_1qV5q1d7';
+const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+const $=id=>document.getElementById(id);let mode='login',currentUser=null,cache={leads:[],projects:[]};
+function authMessage(id,text){$('authError').style.display='none';$('authSuccess').style.display='none';$(id).textContent=text;$(id).style.display='block'}
+function esc(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function dateBR(v){if(!v)return 'Data não informada';const d=new Date(v);return isNaN(d)?'Data não informada':d.toLocaleDateString('pt-BR')}
+function setPage(name){document.querySelectorAll('.page').forEach(p=>p.classList.add('hidden'));$('page-'+name)?.classList.remove('hidden');document.querySelectorAll('[data-page]').forEach(b=>b.classList.toggle('active',b.dataset.page===name));window.scrollTo({top:0,behavior:'smooth'})}
+document.querySelectorAll('[data-page]').forEach(b=>b.addEventListener('click',()=>setPage(b.dataset.page)));
+function setMode(next){mode=next;$('tabLogin').classList.toggle('active',mode==='login');$('tabSignup').classList.toggle('active',mode==='signup');$('authSubmit').textContent=mode==='login'?'ENTRAR NO PORTAL ↗':'CRIAR MINHA CONTA ↗';$('password').autocomplete=mode==='login'?'current-password':'new-password';$('authError').style.display=$('authSuccess').style.display='none'}
+$('tabLogin').onclick=()=>setMode('login');$('tabSignup').onclick=()=>setMode('signup');
+$('authForm').onsubmit=async e=>{e.preventDefault();const email=$('email').value.trim().toLowerCase(),password=$('password').value;$('authSubmit').disabled=true;
+try{if(mode==='signup'){if(password.length<8)throw Error('Use uma senha com pelo menos 8 caracteres.');const {data,error}=await db.auth.signUp({email,password});if(error)throw error;if(data.session)await showDashboard(data.user);else authMessage('authSuccess','Cadastro iniciado. Confirme seu e-mail e depois entre no portal.')}else{const {data,error}=await db.auth.signInWithPassword({email,password});if(error)throw error;await showDashboard(data.user)}}catch(err){authMessage('authError',err.message||'Não foi possível concluir. Confira os dados e tente novamente.')}finally{$('authSubmit').disabled=false}};
+async function loadData(){
+  const email=currentUser.email.toLowerCase();
+  const [l,p]=await Promise.all([
+    db.from('nexus_leads').select('id,protocol,name,service,status,created_at').eq('client_email',email).order('created_at',{ascending:false}),
+    db.from('nexus_projects').select('id,name,client,status,due_date,created_at').eq('client_email',email).order('created_at',{ascending:false})
+  ]);
+  if(l.error||p.error){const err=l.error||p.error;const msg=esc(err.message||'Erro ao consultar os registros.');$('recentList').innerHTML=`<div class="empty"><b>Não foi possível sincronizar</b>${msg}<br>Confira as políticas e a migração da Área do Cliente no Supabase.</div>`;$('leadsList').innerHTML=$('projectsList').innerHTML='';return}
+  cache.leads=l.data||[];cache.projects=p.data||[];renderData();
+}
+function renderData(){
+ const leads=cache.leads,projects=cache.projects,active=projects.filter(x=>!['Concluído','Cancelado'].includes(x.status));
+ $('clientName').textContent=(leads[0]?.name||'cliente').split(' ')[0];$('leadCount').textContent=leads.length;$('projectCount').textContent=projects.length;$('activeCount').textContent=active.length;
+ $('accountEmail').textContent=currentUser.email;$('sideEmail').textContent=currentUser.email;$('accountCreated').textContent=dateBR(currentUser.created_at);
+ $('leadsList').innerHTML=leads.length?leads.map(x=>`<div class="list-item"><div class="list-main"><b>${esc(x.service||'Solicitação')}</b><small>Protocolo ${esc(x.protocol||'—')} · ${dateBR(x.created_at)}</small></div><span class="pill">${esc(x.status||'Recebido')}</span></div>`).join(''):'<div class="empty"><b>Nenhuma solicitação encontrada</b>Quando um briefing for enviado com este e-mail, ele aparecerá aqui.</div>';
+ $('projectsList').innerHTML=projects.length?projects.map(x=>{const done=String(x.status).toLowerCase().includes('conclu');const pct=done?100:(String(x.status).toLowerCase().includes('revis')?80:(String(x.status).toLowerCase().includes('andamento')?55:20));return `<div class="list-item"><div class="list-main"><b>${esc(x.name)}</b><small>${esc(x.client||'Projeto NEXUS')} · Prazo: ${x.due_date?dateBR(x.due_date+'T12:00:00'):'A definir'}</small><div class="progress"><span style="width:${pct}%"></span></div></div><span class="pill">${esc(x.status||'Em planejamento')}</span></div>`}).join(''):'<div class="empty"><b>Nenhum projeto vinculado</b>Quando a equipe cadastrar um projeto com seu e-mail, ele será exibido aqui.</div>';
+ const activity=[...leads.map(x=>({title:x.service||'Solicitação',detail:'Briefing · '+(x.status||'Recebido'),date:x.created_at})),...projects.map(x=>({title:x.name,detail:'Projeto · '+(x.status||'Em planejamento'),date:x.created_at}))].sort((a,b)=>new Date(b.date||0)-new Date(a.date||0)).slice(0,5);
+ $('recentList').innerHTML=activity.length?activity.map(x=>`<div class="list-item"><div class="list-main"><b>${esc(x.title)}</b><small>${esc(x.detail)} · ${dateBR(x.date)}</small></div></div>`).join(''):'<div class="empty">Ainda não há movimentações para exibir.</div>';
+}
+async function showDashboard(user){currentUser=user;$('auth').classList.add('hidden');$('app').classList.remove('hidden');setPage('overview');await loadData()}
+async function signOut(){await db.auth.signOut();location.reload()}
+$('logout').onclick=signOut;$('logoutTop').onclick=signOut;$('accountLogout').onclick=signOut;$('refresh').onclick=async()=>{if(currentUser){$('refresh').textContent='Atualizando…';await loadData();$('refresh').textContent='↻ Atualizar'}};
+(async()=>{const {data,error}=await db.auth.getSession();if(!error&&data.session)await showDashboard(data.session.user)})();
+</script>
+</body></html>
