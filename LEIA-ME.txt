@@ -1,0 +1,27 @@
+NEXUS DIGITAL — PACOTE INTEGRADO
+
+ARQUIVOS
+- index.html: site público com formulários conectados ao Supabase.
+- admin.html: painel com autenticação Supabase, solicitações, projetos e convites.
+- join.html: cadastro do colaborador usando convite individual.
+- supabase_nexus_migration.sql: tabelas, políticas RLS e gatilho de perfil.
+
+PRIMEIRO PASSO
+1. Abra o Supabase do projeto nexus-digital.
+2. Vá em SQL Editor > New query.
+3. Abra supabase_nexus_migration.sql, copie tudo, cole no SQL Editor e clique em RUN.
+4. Confira em Authentication > Users se sua conta principal existe.
+5. Em Table Editor > profiles, confirme que seu perfil tem role = owner.
+6. Publique os quatro arquivos no mesmo diretório/ hospedagem. O index.html é a página pública; admin.html é o painel; join.html atende os convites.
+
+LOGIN
+Entre em admin.html com o e-mail e a senha cadastrados em Authentication > Users.
+Se a conta principal já foi criada antes da migração, a migração não muda automaticamente o papel dela. Confira profiles.role; se não estiver owner, pare e peça ajuda antes de alterar manualmente.
+
+CONVITES DA EQUIPE
+No painel, cadastre nome, e-mail e permissão. Copie o link gerado e envie somente à pessoa. Ela define a própria senha em join.html. O projeto precisa permitir cadastro por e-mail em Authentication > Providers > Email. Se a confirmação estiver ligada, a pessoa deve confirmar o e-mail antes de entrar.
+O link é um fluxo de cadastro simples, não um e-mail automático. Para envio automático e convites com token de uso único, será necessária uma Edge Function segura.
+
+IMPORTANTE SOBRE SEGURANÇA
+A chave sb_publishable_... é uma chave pública, apropriada para uso no navegador quando as políticas RLS estão corretas. Nunca adicione service_role, senha do banco ou segredo privado aos arquivos.
+O SQL permite envio de formulários sem login. A consulta pública por protocolo usa uma função RPC que retorna somente protocolo, serviço, status e data; os dados de contato e o texto do briefing ficam protegidos pelas políticas RLS. O site não deve receber senhas, documentos ou dados bancários.

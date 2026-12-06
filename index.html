@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#050608">
+<meta name="description" content="NEXUS DIGITAL — estratégia, design e tecnologia para experiências digitais.">
+<title>NEXUS DIGITAL — Agência Digital</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#050608;--panel:#0b0d11;--panel2:#101319;--panel3:#171b22;--line:rgba(255,255,255,.13);--line2:rgba(255,255,255,.23);--text:#f7f8fa;--muted:#9299a5;--accent:#f3f5f7;--accent2:#bfc5ce;--green:#82d9ad;--red:#ff8585;--r:19px;--shadow:0 24px 80px rgba(0,0,0,.38)}
+*{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth}body{background:radial-gradient(ellipse at 75% -15%,#252a331f,transparent 38%),var(--bg);color:var(--text);font-family:Manrope,sans-serif;font-size:13px;line-height:1.7}button,input,select,textarea{font:inherit}button,a{-webkit-tap-highlight-color:transparent}a{color:inherit;text-decoration:none}button{cursor:pointer}::selection{background:#fff;color:#050608}
+.shell{min-height:100vh}.topbar{height:76px;border-bottom:1px solid var(--line);background:rgba(5,6,8,.88);backdrop-filter:blur(22px);position:sticky;top:0;z-index:50}.top-inner{height:100%;max-width:1500px;margin:auto;padding:0 34px;display:flex;align-items:center;justify-content:space-between;gap:22px}
+.brand{display:flex;align-items:center;gap:11px;min-width:205px}.brand-mark{width:40px;height:40px;border:1px solid #ffffff8a;border-radius:12px;background:linear-gradient(145deg,#fff,#aeb5bf);color:#08090b;display:grid;place-items:center;font:700 22px 'Space Grotesk';box-shadow:0 0 32px #ffffff18}.brand-name{font:700 14px 'Space Grotesk';letter-spacing:1.8px;line-height:1.1}.brand-name small{display:block;font:500 8px 'DM Mono';letter-spacing:3.4px;color:#aeb5bf;margin-top:5px}
+.top-meta{display:flex;align-items:center;gap:16px}.status{display:flex;align-items:center;gap:8px;color:#aeb4be;font:10px 'DM Mono';letter-spacing:.4px}.dot{width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 12px #82d9ad77}.top-cta,.btn{border:1px solid #fff;background:#f3f5f7;color:#090a0c;border-radius:10px;padding:11px 16px;font-weight:800;font-size:10px;letter-spacing:.5px;transition:.25s}.top-cta:hover,.btn:hover{background:#cbd0d7;transform:translateY(-2px);box-shadow:0 10px 28px #ffffff18}.menu-toggle{display:none;background:var(--panel2);border:1px solid var(--line);color:white;width:40px;height:40px;border-radius:11px;font-size:19px}
+.layout{max-width:1500px;margin:auto;display:grid;grid-template-columns:250px minmax(0,1fr);min-height:calc(100vh - 76px)}
+.sidebar{border-right:1px solid var(--line);padding:25px 16px 30px;position:sticky;top:76px;height:calc(100vh - 76px);overflow:auto;background:#080a0d}.side-label{font:9px 'DM Mono';color:#737b87;letter-spacing:1.8px;padding:12px 12px 9px}.nav-list{display:grid;gap:5px}.nav-btn{width:100%;display:flex;align-items:center;gap:12px;text-align:left;border:1px solid transparent;background:transparent;color:#a0a7b2;border-radius:11px;padding:11px 12px;font-size:11px;font-weight:700;transition:.2s}.nav-btn .ico{width:21px;text-align:center;font-size:15px;color:#aeb5bf}.nav-btn:hover{background:#15191f;color:white}.nav-btn.active{background:linear-gradient(100deg,#ffffff16,#ffffff05);border-color:#ffffff3d;color:#fff}.nav-btn.active .ico{color:#fff}.side-bottom{margin-top:28px;padding:15px;border:1px solid var(--line2);border-radius:15px;background:linear-gradient(145deg,#171b21,#0c0e12)}.side-bottom b{display:block;font-size:10px;letter-spacing:.6px;margin-bottom:5px}.side-bottom p{font-size:10px;color:var(--muted);line-height:1.7}.side-bottom span{display:inline-block;margin-top:12px;color:#dce0e6;font:9px 'DM Mono';letter-spacing:1px}
+.main{padding:30px 36px 55px;min-width:0}.page{display:none;animation:enter .35s ease}.page.active{display:block}@keyframes enter{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:translateY(0)}}
+.page-head{display:flex;justify-content:space-between;align-items:flex-end;gap:18px;margin:3px 0 25px}.eyebrow{font:9px 'DM Mono';color:#c5cbd4;letter-spacing:2px;text-transform:uppercase;margin-bottom:9px}.page-title{font:700 clamp(26px,3.5vw,40px)/1.12 'Space Grotesk';letter-spacing:-1.6px}.page-title em{font-style:normal;color:#bfc5ce}.page-desc{max-width:720px;color:var(--muted);font-size:11px;margin-top:10px;line-height:1.9}.micro{font:9px 'DM Mono';letter-spacing:1px;color:#858d99;text-transform:uppercase}.pill{display:inline-flex;align-items:center;gap:7px;border:1px solid #ffffff38;background:#ffffff0a;color:#e2e5e9;border-radius:999px;padding:7px 10px;font:9px 'DM Mono';letter-spacing:.5px;white-space:nowrap}.card{background:linear-gradient(145deg,#12161c,#0a0c10);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow)}.pad{padding:21px}.grid{display:grid;gap:14px}.grid-2{grid-template-columns:repeat(2,minmax(0,1fr))}.grid-3{grid-template-columns:repeat(3,minmax(0,1fr))}.grid-4{grid-template-columns:repeat(4,minmax(0,1fr))}.section-title{font:600 16px 'Space Grotesk';letter-spacing:-.3px}.section-sub{font-size:10px;color:var(--muted);margin-top:5px}.section-row{display:flex;justify-content:space-between;align-items:flex-end;gap:15px;margin:29px 0 14px}.link-button{background:none;border:0;color:#e3e6eb;font-size:10px;font-weight:800;letter-spacing:.4px}
+.hero{position:relative;overflow:hidden;min-height:380px;padding:42px;border:1px solid #ffffff45;border-radius:25px;background:radial-gradient(ellipse at 82% 40%,#ffffff18,transparent 34%),linear-gradient(115deg,#171b22,#090b0f 72%)}.hero:before{content:"";position:absolute;inset:0;background:linear-gradient(120deg,transparent 20%,#ffffff05 50%,transparent 80%);pointer-events:none}.hero:after{content:"N";position:absolute;right:6%;top:-48px;font:700 350px/.95 'Space Grotesk';color:#ffffff08;pointer-events:none}.hero-content{position:relative;z-index:1;max-width:690px}.hero-kicker{display:inline-flex;align-items:center;gap:8px;color:#e3e7ed;font:9px 'DM Mono';letter-spacing:1.6px;border:1px solid #ffffff3b;background:#ffffff0b;border-radius:8px;padding:7px 10px}.hero h1{font:700 clamp(42px,6.5vw,76px)/.98 'Space Grotesk';letter-spacing:-4.4px;margin:24px 0 18px}.hero h1 span{color:#bfc5ce}.hero p{color:#aeb5c0;max-width:510px;font-size:12px;line-height:1.95}.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:25px}.btn-ghost{border:1px solid var(--line2);background:#ffffff08;color:#e6e8eb;border-radius:10px;padding:11px 15px;font-size:10px;font-weight:800;letter-spacing:.4px}.btn-ghost:hover{border-color:#fff;color:#fff;background:#ffffff12}.hero-stamp{position:absolute;right:8%;bottom:34px;width:135px;height:135px;border:1px solid #ffffff62;border-radius:34px;transform:rotate(12deg);display:grid;place-items:center;background:#ffffff09;box-shadow:0 0 75px #ffffff12}.hero-stamp strong{font:700 76px 'Space Grotesk';color:#f4f5f7;transform:rotate(-12deg)}
+.stat-card{padding:17px;border-radius:15px;background:var(--panel);border:1px solid var(--line)}.stat-top{display:flex;justify-content:space-between;color:var(--muted);font:9px 'DM Mono';letter-spacing:.8px}.stat-value{font:700 22px 'Space Grotesk';margin-top:10px}.stat-note{font-size:9px;color:#858d98;margin-top:3px}.stat-icon{color:#e4e7ec;font-size:16px}
+.feature-card{padding:19px;min-height:170px;transition:.23s}.feature-card:hover,.service-card:hover,.project-card:hover,.step-card:hover{transform:translateY(-4px);border-color:#ffffff66;box-shadow:0 22px 60px #0008}.feature-icon{width:38px;height:38px;border-radius:11px;display:grid;place-items:center;background:#ffffff12;color:#f1f3f6;font-size:16px;margin-bottom:17px;border:1px solid #ffffff19}.feature-card h3,.service-card h3{font-size:12px;margin-bottom:7px}.feature-card p,.service-card p{font-size:10px;color:var(--muted);line-height:1.85}
+.service-card{padding:19px;transition:.22s;position:relative;overflow:hidden;min-height:205px}.service-card .index{font:9px 'DM Mono';color:#8b929d;position:absolute;right:17px;top:17px}.service-card .feature-icon{margin-bottom:20px}.service-card .tag-row{display:flex;gap:5px;flex-wrap:wrap;margin-top:14px}.tag{font:8px 'DM Mono';color:#b7bec8;border:1px solid var(--line);padding:4px 7px;border-radius:6px}
+.project-card{overflow:hidden;transition:.22s}.project-art{height:170px;display:grid;place-items:center;position:relative;overflow:hidden;background:radial-gradient(circle at 50% 55%,#ffffff2b,transparent 42%),linear-gradient(140deg,#252a32,#101319)}.project-art:before,.project-art:after{content:"";position:absolute;width:130px;height:130px;border:1px solid #ffffff45;border-radius:30px;transform:rotate(35deg)}.project-art:after{width:175px;height:175px}.project-art strong{position:relative;z-index:1;font:700 36px 'Space Grotesk';color:#f3f5f7;letter-spacing:-2px}.project-meta{padding:15px}.project-meta h3{font-size:11px}.project-meta p{font-size:9px;color:var(--muted);margin-top:5px}.project-meta .micro{margin-top:10px;display:block;color:#d1d6de}
+.callout{padding:23px;border:1px solid #ffffff40;background:linear-gradient(110deg,#ffffff12,#15191f 65%);border-radius:18px;display:flex;justify-content:space-between;align-items:center;gap:20px}.callout h3{font:600 17px 'Space Grotesk'}.callout p{font-size:10px;color:var(--muted);margin-top:5px}
+.steps{counter-reset:step}.step-card{padding:18px;transition:.2s}.step-num{font:10px 'DM Mono';color:#d9dde3;margin-bottom:23px}.step-card h3{font-size:12px;margin-bottom:7px}.step-card p{font-size:10px;color:var(--muted);line-height:1.8}
+.workflow{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;align-items:stretch}.workflow-item{position:relative;padding:15px 12px;border-radius:13px;background:#12161c;border:1px solid var(--line)}.workflow-item b{display:block;font-size:10px;margin:10px 0 5px}.workflow-item p{font-size:9px;color:var(--muted);line-height:1.7}.workflow-item .n{color:#d9dde3;font:9px 'DM Mono'}
+.team-card{padding:20px;text-align:center}.avatar{width:58px;height:58px;margin:0 auto 12px;border-radius:18px;background:linear-gradient(145deg,#f5f6f8,#858e9b);color:#090a0c;display:grid;place-items:center;font:700 21px 'Space Grotesk'}.team-card h3{font-size:12px}.team-card p{font-size:9px;color:var(--muted);margin-top:4px}.team-card .role{display:inline-block;margin-top:12px;color:#e1e5ea;font:8px 'DM Mono';border:1px solid #ffffff35;border-radius:6px;padding:5px 8px}
+.info-list{display:grid;gap:10px}.info-row{display:flex;gap:12px;padding:13px;border:1px solid var(--line);border-radius:12px;background:#ffffff04}.info-row b{display:block;font-size:10px}.info-row p{font-size:9px;color:var(--muted);margin-top:3px}
+.form-card{padding:22px}.form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}.field{display:grid;gap:6px}.field.full{grid-column:1/-1}.field label{font:9px 'DM Mono';letter-spacing:.7px;color:#b9c0ca;text-transform:uppercase}.field input,.field select,.field textarea{width:100%;background:#080a0d;color:#f5f5f5;border:1px solid var(--line2);border-radius:10px;padding:12px;font-size:11px;outline:none}.field textarea{min-height:115px;resize:vertical}.field input:focus,.field select:focus,.field textarea:focus{border-color:#fff}.field option{background:#111}.form-hint{font-size:9px;color:var(--muted);line-height:1.7}.notice{padding:13px;border-radius:11px;background:#ffffff08;border:1px solid #ffffff25;color:#c3c9d2;font-size:9px;line-height:1.8}.result{display:none;margin-top:14px;padding:14px;border-radius:12px;background:#82d9ad12;border:1px solid #82d9ad44;color:#a8eac5;font-size:11px;line-height:1.8}
+.faq{border:1px solid var(--line);border-radius:13px;background:#101319;overflow:hidden}.faq+.faq{margin-top:9px}.faq button{width:100%;border:0;background:none;color:#f1f2f4;padding:15px;text-align:left;display:flex;justify-content:space-between;gap:15px;font-size:11px;font-weight:700}.faq button span{color:#e3e7ec;font-size:16px}.faq p{display:none;padding:0 15px 15px;color:var(--muted);font-size:10px;line-height:1.8}.faq.open p{display:block}
+.footer{border-top:1px solid var(--line);padding:22px 0 0;margin-top:35px;display:flex;justify-content:space-between;gap:15px;color:#737b86;font:9px 'DM Mono';letter-spacing:.4px}.empty{padding:35px;text-align:center;color:var(--muted);font-size:11px}.empty strong{display:block;color:#e8e9eb;font:600 15px 'Space Grotesk';margin-bottom:6px}
+@media(max-width:1050px){.grid-4{grid-template-columns:repeat(2,minmax(0,1fr))}.workflow{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:760px){.top-inner{padding:0 17px}.top-meta .status,.top-cta{display:none}.menu-toggle{display:block}.layout{display:block}.sidebar{display:none;position:fixed;z-index:45;top:76px;left:0;width:270px;height:calc(100vh - 76px);box-shadow:25px 0 70px #0009}.sidebar.open{display:block}.main{padding:23px 17px 38px}.hero{padding:28px 23px;min-height:390px}.hero h1{font-size:49px;letter-spacing:-3px}.hero-stamp{width:85px;height:85px;right:8%;bottom:22px;border-radius:24px}.hero-stamp strong{font-size:48px}.page-head{align-items:flex-start;flex-direction:column}.grid-3{grid-template-columns:repeat(2,minmax(0,1fr))}.grid-2{grid-template-columns:1fr}.workflow{grid-template-columns:repeat(2,1fr)}.callout{align-items:flex-start;flex-direction:column}.footer{flex-direction:column}}
+@media(max-width:430px){.grid-3,.grid-4{grid-template-columns:1fr 1fr}.form-grid{grid-template-columns:1fr}.field.full{grid-column:auto}.hero h1{font-size:43px}.hero p{font-size:11px}.hero-stamp{opacity:.55}.workflow{grid-template-columns:1fr 1fr}.stat-value{font-size:19px}.pad{padding:16px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+<div class="shell">
+<header class="topbar"><div class="top-inner">
+<a class="brand" href="#" data-page="inicio"><span class="brand-mark">N</span><span class="brand-name">NEXUS<small>D I G I T A L</small></span></a>
+<div class="top-meta"><span class="status"><i class="dot"></i> ESTRUTURA DIGITAL EM EVOLUÇÃO</span><button class="top-cta" data-page="solicitar">INICIAR PROJETO ↗</button></div>
+<button class="menu-toggle" id="menuToggle" aria-label="Abrir navegação">☰</button>
+</div></header>
+<div class="layout">
+<aside class="sidebar" id="sidebar">
+<div class="side-label">PLATAFORMA</div><nav class="nav-list">
+<button class="nav-btn active" data-page="inicio"><span class="ico">⌂</span>Visão geral</button>
+<button class="nav-btn" data-page="servicos"><span class="ico">◈</span>Serviços e soluções</button>
+<button class="nav-btn" data-page="portfolio"><span class="ico">▦</span>Portfólio e cases</button>
+<button class="nav-btn" data-page="funcionamento"><span class="ico">◎</span>Metodologia</button>
+<button class="nav-btn" data-page="equipe"><span class="ico">♙</span>Equipe e especialistas</button>
+<div class="side-label">ÁREA DO CLIENTE</div>
+<button class="nav-btn" data-page="solicitar"><span class="ico">＋</span>Solicitar orçamento</button>
+<button class="nav-btn" data-page="acompanhar"><span class="ico">◷</span>Acompanhar projeto</button>
+<div class="side-label">INSTITUCIONAL</div>
+<button class="nav-btn" data-page="sobre"><span class="ico">✳</span>Sobre a Nexus</button>
+<button class="nav-btn" data-page="contato"><span class="ico">⌁</span>Contato e dúvidas</button>
+</nav>
+<div class="side-bottom"><b>ESTRATÉGIA. DESIGN. TECNOLOGIA.</b><p>Ideias bem pensadas, experiências digitais consistentes e soluções construídas com propósito.</p><span>NX / DIGITAL STUDIO</span></div>
+</aside>
+<main class="main">
+<section class="page active" id="page-inicio">
+<div class="hero"><div class="hero-content"><span class="hero-kicker">✦ ESTÚDIO CRIATIVO & DIGITAL</span><h1>IDEIAS QUE<br>VIRAM <span>FUTURO.</span></h1><p>A NEXUS DIGITAL conecta estratégia, criatividade e tecnologia para desenvolver marcas, experiências e soluções digitais. Explore nossas áreas, conheça nosso processo e apresente seu próximo projeto.</p><div class="actions"><button class="btn" data-page="servicos">EXPLORAR SOLUÇÕES ↗</button><button class="btn-ghost" data-page="funcionamento">CONHECER NOSSO MÉTODO</button></div></div><div class="hero-stamp"><strong>N.</strong></div></div>
+<div class="grid grid-4" style="margin-top:15px">
+<div class="stat-card"><div class="stat-top">NOSSO UNIVERSO <span class="stat-icon">◈</span></div><div class="stat-value">DIGITAL</div><div class="stat-note">Experiências e soluções online</div></div>
+<div class="stat-card"><div class="stat-top">NOSSA BASE <span class="stat-icon">⌘</span></div><div class="stat-value">ESTRATÉGIA</div><div class="stat-note">Planejamento antes da execução</div></div>
+<div class="stat-card"><div class="stat-top">NOSSO FOCO <span class="stat-icon">✳</span></div><div class="stat-value">CRIAÇÃO</div><div class="stat-note">Design com função e propósito</div></div>
+<div class="stat-card"><div class="stat-top">NOSSA MARCA <span class="stat-icon">N</span></div><div class="stat-value">NEXUS</div><div class="stat-note">Conexão entre ideias e tecnologia</div></div>
+</div>
+<div class="section-row"><div><div class="eyebrow">CAPACIDADES</div><h2 class="section-title">Um núcleo completo de <em style="color:#cbd1d9;font-style:normal">possibilidades.</em></h2><p class="section-sub">Frentes de trabalho que podem atuar separadamente ou em conjunto.</p></div><button class="link-button" data-page="servicos">VER CATÁLOGO COMPLETO ↗</button></div>
+<div class="grid grid-3">
+<div class="card feature-card"><div class="feature-icon">✦</div><h3>Marca & identidade</h3><p>Posicionamento, logotipos, sistemas visuais, direção de arte e materiais de comunicação.</p></div>
+<div class="card feature-card"><div class="feature-icon">▣</div><h3>Conteúdo & audiovisual</h3><p>Edição, motion, vídeos curtos, thumbnails e conteúdo pensado para cada plataforma.</p></div>
+<div class="card feature-card"><div class="feature-icon">&lt;/&gt;</div><h3>Web & experiências</h3><p>Sites, landing pages, interfaces responsivas e experiências digitais organizadas.</p></div>
+</div>
+<div class="section-row"><div><div class="eyebrow">NOSSO DIFERENCIAL</div><h2 class="section-title">Mais clareza em cada etapa.</h2></div></div>
+<div class="grid grid-3">
+<div class="card feature-card"><div class="feature-icon">01</div><h3>Planejamento objetivo</h3><p>Entendimento da necessidade, definição de prioridades e alinhamento de expectativas.</p></div>
+<div class="card feature-card"><div class="feature-icon">02</div><h3>Execução organizada</h3><p>Etapas documentadas, comunicação clara e atenção aos detalhes do projeto.</p></div>
+<div class="card feature-card"><div class="feature-icon">03</div><h3>Entrega bem definida</h3><p>Escopo, formatos, revisões e orientações combinados antes da finalização.</p></div>
+</div>
+<div class="section-row"><div><div class="eyebrow">JORNADA DO PROJETO</div><h2 class="section-title">Da conversa à entrega final.</h2><p class="section-sub">Um fluxo transparente para cliente e equipe.</p></div><button class="link-button" data-page="funcionamento">VER METODOLOGIA ↗</button></div>
+<div class="workflow">
+<div class="workflow-item"><span class="n">01 / DESCOBERTA</span><b>Entendemos</b><p>Objetivos, público, referências e contexto.</p></div>
+<div class="workflow-item"><span class="n">02 / ESTRATÉGIA</span><b>Planejamos</b><p>Escopo, entregáveis, prazo e investimento.</p></div>
+<div class="workflow-item"><span class="n">03 / DIREÇÃO</span><b>Alinhamos</b><p>Conceito e caminho criativo com aprovação.</p></div>
+<div class="workflow-item"><span class="n">04 / PRODUÇÃO</span><b>Desenvolvemos</b><p>Criação, construção, testes e revisão.</p></div>
+<div class="workflow-item"><span class="n">05 / ENTREGA</span><b>Finalizamos</b><p>Arquivos, publicação quando contratada e orientações.</p></div>
+</div>
+<div class="section-row"><div><div class="eyebrow">VAMOS CONVERSAR</div><h2 class="section-title">O próximo projeto começa com uma ideia.</h2></div></div>
+<div class="callout"><div><h3>Tem algo em mente? Vamos estruturar juntos.</h3><p>Conte seu objetivo e receba uma avaliação inicial do que pode ser desenvolvido.</p></div><button class="btn" data-page="solicitar">APRESENTAR MEU PROJETO ↗</button></div>
+</section>
+
+<section class="page" id="page-servicos">
+<div class="page-head"><div><div class="eyebrow">O QUE PODEMOS CONSTRUIR</div><h1 class="page-title">Serviços e <em>soluções.</em></h1><p class="page-desc">Um catálogo ampliado de capacidades da NEXUS DIGITAL. Cada frente pode ser contratada individualmente ou combinada em um projeto integrado, conforme disponibilidade e escopo aprovado.</p></div><span class="pill">10 FRENTES DE ATUAÇÃO</span></div>
+<div class="grid grid-3">
+<div class="card service-card"><span class="index">01 / BRAND</span><div class="feature-icon">✦</div><h3>Branding e identidade visual</h3><p>Construção de identidade para marcas, projetos e criadores: conceito, logotipo, paleta, tipografia, elementos gráficos, aplicações e guia básico de uso.</p><div class="tag-row"><span class="tag">LOGOTIPO</span><span class="tag">BRANDING</span><span class="tag">GUIA VISUAL</span></div></div>
+<div class="card service-card"><span class="index">02 / GRAPHIC</span><div class="feature-icon">▧</div><h3>Design gráfico</h3><p>Peças digitais para campanhas, divulgação, redes sociais, apresentações, materiais promocionais e comunicação visual.</p><div class="tag-row"><span class="tag">ARTES</span><span class="tag">BANNERS</span><span class="tag">SOCIAL</span></div></div>
+<div class="card service-card"><span class="index">03 / VIDEO</span><div class="feature-icon">▣</div><h3>Edição de vídeos</h3><p>Montagem de vídeos curtos ou longos, cortes, ritmo, legendas, trilha licenciada pelo cliente, transições e acabamento.</p><div class="tag-row"><span class="tag">REELS</span><span class="tag">SHORTS</span><span class="tag">YOUTUBE</span></div></div>
+<div class="card service-card"><span class="index">04 / MOTION</span><div class="feature-icon">◌</div><h3>Motion design</h3><p>Animações gráficas, títulos, vinhetas, elementos em movimento e peças animadas para conteúdo e apresentação de marca.</p><div class="tag-row"><span class="tag">ANIMAÇÃO</span><span class="tag">VINHETA</span><span class="tag">INTRO</span></div></div>
+<div class="card service-card"><span class="index">05 / WEB</span><div class="feature-icon">&lt;/&gt;</div><h3>Desenvolvimento de sites</h3><p>Sites institucionais, páginas de vendas, landing pages, portfólios e interfaces adaptadas para dispositivos móveis.</p><div class="tag-row"><span class="tag">WEBSITE</span><span class="tag">LANDING PAGE</span><span class="tag">UI</span></div></div>
+<div class="card service-card"><span class="index">06 / SOCIAL</span><div class="feature-icon">◎</div><h3>Presença digital</h3><p>Organização de perfis, linha visual, calendário de conteúdo, peças para redes e orientação de comunicação.</p><div class="tag-row"><span class="tag">REDES</span><span class="tag">CONTEÚDO</span><span class="tag">PLANEJAMENTO</span></div></div>
+<div class="card service-card"><span class="index">07 / THUMB</span><div class="feature-icon">▣</div><h3>Thumbnails e capas</h3><p>Capas para vídeos, miniaturas, banners de canal e composições visuais para destacar conteúdos.</p><div class="tag-row"><span class="tag">YOUTUBE</span><span class="tag">GAMES</span><span class="tag">CAPAS</span></div></div>
+<div class="card service-card"><span class="index">08 / COMMUNITY</span><div class="feature-icon">⌘</div><h3>Comunidades e Discord</h3><p>Estruturação de servidores, categorias, canais, cargos, identidade, organização e experiência da comunidade.</p><div class="tag-row"><span class="tag">DISCORD</span><span class="tag">SERVIDOR</span><span class="tag">COMUNIDADE</span></div></div>
+<div class="card service-card"><span class="index">09 / DIGITAL</span><div class="feature-icon">⬡</div><h3>Produtos digitais</h3><p>Templates, kits de identidade, materiais editáveis, apresentações e recursos digitais sob demanda.</p><div class="tag-row"><span class="tag">TEMPLATES</span><span class="tag">KITS</span><span class="tag">RECURSOS</span></div></div>
+<div class="card service-card"><span class="index">10 / CUSTOM</span><div class="feature-icon">✧</div><h3>Projetos personalizados</h3><p>Soluções sob medida que reúnem diferentes disciplinas, integrações ou necessidades específicas.</p><div class="tag-row"><span class="tag">SOB MEDIDA</span><span class="tag">CONSULTORIA</span></div></div>
+<div class="card callout" style="display:flex;flex-direction:column;align-items:flex-start;justify-content:center"><h3>Precisa de algo diferente?</h3><p>Descreva sua necessidade. Vamos avaliar o objetivo, a viabilidade e o melhor formato de entrega.</p><button class="btn" data-page="solicitar">ENVIAR UMA IDEIA ↗</button></div>
+</div>
+<div class="section-row"><div><div class="eyebrow">COMO ESCOLHER</div><h2 class="section-title">Uma solução alinhada ao seu momento.</h2></div></div>
+<div class="grid grid-3">
+<div class="card feature-card"><div class="feature-icon">A</div><h3>Preciso começar do zero</h3><p>Podemos estruturar identidade, presença digital e prioridades para lançar seu projeto.</p></div>
+<div class="card feature-card"><div class="feature-icon">B</div><h3>Quero melhorar o que já existe</h3><p>Avaliamos a estrutura atual e identificamos melhorias de comunicação, visual ou experiência.</p></div>
+<div class="card feature-card"><div class="feature-icon">C</div><h3>Tenho uma demanda específica</h3><p>Definimos um escopo direto para uma peça, página, vídeo ou entrega pontual.</p></div>
+</div>
+<div class="notice" style="margin-top:17px">O catálogo apresenta possibilidades de atuação, não uma promessa de disponibilidade imediata. Valores, prazos, revisões, direitos de uso e entregáveis serão descritos em proposta individual.</div>
+</section>
+
+<section class="page" id="page-portfolio">
+<div class="page-head"><div><div class="eyebrow">DIREÇÃO CRIATIVA</div><h1 class="page-title">Portfólio & <em>conceitos.</em></h1><p class="page-desc">Uma vitrine para apresentar estudos de linguagem visual, interfaces e conceitos de projeto. Os itens demonstrativos abaixo não representam clientes, contratos ou resultados comerciais reais.</p></div><span class="pill">GALERIA CONCEITUAL</span></div>
+<div class="grid grid-3">
+<div class="card project-card"><div class="project-art"><strong>NEXUS</strong></div><div class="project-meta"><h3>Nexus Brand System</h3><p>Identidade visual · Direção de arte · Sistema gráfico</p><span class="micro">ESTUDO DE MARCA</span></div></div>
+<div class="card project-card"><div class="project-art" style="background:radial-gradient(circle at 50% 55%,#b9c2d333,transparent 42%),linear-gradient(140deg,#252a33,#101319)"><strong>MONO</strong></div><div class="project-meta"><h3>Mono Editorial</h3><p>Design gráfico · Composição · Tipografia</p><span class="micro">ESTUDO VISUAL</span></div></div>
+<div class="card project-card"><div class="project-art" style="background:radial-gradient(circle at 50% 55%,#8b9db533,transparent 42%),linear-gradient(140deg,#202a35,#101319)"><strong>FRAME</strong></div><div class="project-meta"><h3>Frame Digital</h3><p>Interface · Experiência web · UI</p><span class="micro">CONCEITO DE INTERFACE</span></div></div>
+<div class="card project-card"><div class="project-art" style="background:radial-gradient(circle at 50% 55%,#d3d7df30,transparent 42%),linear-gradient(140deg,#292d35,#101319)"><strong>PLAY</strong></div><div class="project-meta"><h3>Play Creator</h3><p>Conteúdo gamer · Thumbnail · Identidade</p><span class="micro">ESTUDO DE CONTEÚDO</span></div></div>
+<div class="card project-card"><div class="project-art" style="background:radial-gradient(circle at 50% 55%,#9ea7b633,transparent 42%),linear-gradient(140deg,#292d32,#101319)"><strong>MOTION</strong></div><div class="project-meta"><h3>Motion Lab</h3><p>Vídeo · Animação · Direção criativa</p><span class="micro">CONCEITO AUDIOVISUAL</span></div></div>
+<div class="card project-card"><div class="project-art"><strong>GRID+</strong></div><div class="project-meta"><h3>Grid Commerce</h3><p>Layout · Comunicação · Design digital</p><span class="micro">ESTUDO DE LAYOUT</span></div></div>
+</div>
+<div class="section-row"><div><div class="eyebrow">O QUE UM CASE PODE MOSTRAR</div><h2 class="section-title">Contexto, processo e resultado.</h2></div></div>
+<div class="grid grid-3">
+<div class="card feature-card"><div class="feature-icon">01</div><h3>Desafio</h3><p>O cenário inicial, a necessidade identificada e o objetivo que orientou o trabalho.</p></div>
+<div class="card feature-card"><div class="feature-icon">02</div><h3>Processo</h3><p>Referências, decisões criativas, etapas de desenvolvimento e critérios utilizados.</p></div>
+<div class="card feature-card"><div class="feature-icon">03</div><h3>Entrega</h3><p>Peças finais, formatos, aplicações e aprendizados que possam ser apresentados.</p></div>
+</div>
+<div class="callout" style="margin-top:20px"><div><h3>Quer transformar uma ideia em um case?</h3><p>Vamos definir o escopo e construir uma solução que faça sentido para seu projeto.</p></div><button class="btn" data-page="solicitar">COMEÇAR UM PROJETO ↗</button></div>
+</section>
+
+<section class="page" id="page-funcionamento">
+<div class="page-head"><div><div class="eyebrow">NOSSA METODOLOGIA</div><h1 class="page-title">Como o trabalho <em>acontece.</em></h1><p class="page-desc">Um processo organizado ajuda a evitar desencontros, definir expectativas e acompanhar cada projeto com clareza, da primeira conversa à entrega.</p></div><span class="pill">PROCESSO EM 7 ETAPAS</span></div>
+<div class="card pad"><div class="eyebrow">01 / JORNADA COMPLETA</div><h2 class="section-title">O caminho de cada projeto.</h2><p class="section-sub">As etapas podem variar conforme o tipo e o tamanho da entrega.</p>
+<div class="grid grid-2" style="margin-top:18px">
+<div class="info-row"><div class="feature-icon">01</div><div><b>Briefing e descoberta</b><p>O cliente apresenta objetivo, público, referências, materiais disponíveis e necessidades.</p></div></div>
+<div class="info-row"><div class="feature-icon">02</div><div><b>Análise de viabilidade</b><p>A equipe avalia complexidade, recursos, dependências, disponibilidade e possíveis limitações.</p></div></div>
+<div class="info-row"><div class="feature-icon">03</div><div><b>Proposta e escopo</b><p>São descritos entregáveis, etapas, prazo estimado, investimento, revisões e condições.</p></div></div>
+<div class="info-row"><div class="feature-icon">04</div><div><b>Aprovação e início</b><p>O cliente aprova formalmente a proposta e confirma as condições antes da produção.</p></div></div>
+<div class="info-row"><div class="feature-icon">05</div><div><b>Produção e checkpoints</b><p>O trabalho é desenvolvido e os pontos de validação são apresentados conforme combinado.</p></div></div>
+<div class="info-row"><div class="feature-icon">06</div><div><b>Revisão e refinamento</b><p>Os ajustes previstos são reunidos, avaliados e aplicados dentro do escopo aprovado.</p></div></div>
+<div class="info-row"><div class="feature-icon">07</div><div><b>Entrega e encerramento</b><p>Os arquivos finais, acessos ou orientações acordadas são entregues e o projeto é concluído.</p></div></div>
+<div class="info-row"><div class="feature-icon">＋</div><div><b>Suporte posterior</b><p>Quando contratado, o suporte segue o período, canal e limites definidos na proposta.</p></div></div>
+</div></div>
+<div class="section-row"><div><div class="eyebrow">02 / FLUXO OPERACIONAL</div><h2 class="section-title">Por dentro da operação.</h2><p class="section-sub">Como a solicitação percorre as áreas de trabalho.</p></div></div>
+<div class="workflow">
+<div class="workflow-item"><span class="n">ENTRADA</span><b>Cliente</b><p>Envia briefing e referências.</p></div>
+<div class="workflow-item"><span class="n">TRIAGEM</span><b>Atendimento</b><p>Confere dados e esclarece dúvidas.</p></div>
+<div class="workflow-item"><span class="n">PLANEJAMENTO</span><b>Gestão</b><p>Define escopo, prazo e responsáveis.</p></div>
+<div class="workflow-item"><span class="n">EXECUÇÃO</span><b>Produção</b><p>Desenvolve, valida e revisa.</p></div>
+<div class="workflow-item"><span class="n">FINALIZAÇÃO</span><b>Entrega</b><p>Organiza arquivos e encerra o pedido.</p></div>
+</div>
+<div class="section-row"><div><div class="eyebrow">03 / STATUS DO PROJETO</div><h2 class="section-title">Entenda cada atualização.</h2></div></div>
+<div class="grid grid-3">
+<div class="card feature-card"><span class="pill">RECEBIDO</span><h3 style="margin-top:14px">Solicitação registrada</h3><p>As informações foram recebidas e aguardam conferência inicial.</p></div>
+<div class="card feature-card"><span class="pill">EM ANÁLISE</span><h3 style="margin-top:14px">Avaliação inicial</h3><p>Escopo, disponibilidade, necessidades e viabilidade estão sendo avaliados.</p></div>
+<div class="card feature-card"><span class="pill">PROPOSTA</span><h3 style="margin-top:14px">Condições apresentadas</h3><p>O cliente pode revisar valores, prazo, entregáveis e condições.</p></div>
+<div class="card feature-card"><span class="pill">EM PRODUÇÃO</span><h3 style="margin-top:14px">Desenvolvimento ativo</h3><p>O projeto está sendo executado conforme o escopo aprovado.</p></div>
+<div class="card feature-card"><span class="pill">EM REVISÃO</span><h3 style="margin-top:14px">Validação e ajustes</h3><p>O material está em conferência ou recebendo ajustes previstos.</p></div>
+<div class="card feature-card"><span class="pill">CONCLUÍDO</span><h3 style="margin-top:14px">Entrega finalizada</h3><p>Os entregáveis combinados foram disponibilizados ao cliente.</p></div>
+</div>
+<div class="section-row"><div><div class="eyebrow">04 / RESPONSABILIDADES</div><h2 class="section-title">A colaboração faz diferença.</h2></div></div>
+<div class="grid grid-2">
+<div class="card pad"><h3 class="section-title">Compromissos da NEXUS</h3><div class="info-list" style="margin-top:14px"><div class="info-row"><div><b>Transparência</b><p>Explicar escopo, limites, prazos, valores e mudanças necessárias.</p></div></div><div class="info-row"><div><b>Organização</b><p>Manter briefings, arquivos, versões e atualizações bem identificados.</p></div></div><div class="info-row"><div><b>Cuidado técnico e visual</b><p>Executar o trabalho conforme o que foi aprovado e contratado.</p></div></div><div class="info-row"><div><b>Comunicação</b><p>Informar pontos relevantes e solicitar validações nos momentos definidos.</p></div></div></div></div>
+<div class="card pad"><h3 class="section-title">Colaboração do cliente</h3><div class="info-list" style="margin-top:14px"><div class="info-row"><div><b>Briefing claro</b><p>Enviar informações, materiais e referências necessários.</p></div></div><div class="info-row"><div><b>Retornos no prazo</b><p>Conferir entregas e consolidar comentários para revisão.</p></div></div><div class="info-row"><div><b>Direitos de materiais</b><p>Garantir autorização de uso dos materiais fornecidos à equipe.</p></div></div><div class="info-row"><div><b>Condições acordadas</b><p>Respeitar escopo, aprovações e pagamentos definidos.</p></div></div></div></div>
+</div>
+<div class="notice" style="margin-top:18px">Este é o modelo de operação proposto para a NEXUS DIGITAL. A plataforma demonstrativa ainda não possui atendimento integrado, pagamentos, notificações automáticas ou atualização de status em servidor.</div>
+</section>
+
+<section class="page" id="page-equipe">
+<div class="page-head"><div><div class="eyebrow">PESSOAS & ESPECIALIDADES</div><h1 class="page-title">Equipe e <em>estrutura.</em></h1><p class="page-desc">Uma visão das áreas e responsabilidades necessárias para conduzir os projetos. Os blocos representam funções da operação; nomes, fotos e integrantes oficiais devem ser inseridos após confirmação.</p></div><span class="pill">ORGANIZAÇÃO INTERNA</span></div>
+<div class="grid grid-3">
+<div class="card team-card"><div class="avatar">NX</div><h3>Direção & estratégia</h3><p>Visão do negócio, prioridades, posicionamento e decisões de projeto.</p><span class="role">DIREÇÃO</span></div>
+<div class="card team-card"><div class="avatar">BR</div><h3>Branding & design</h3><p>Identidade visual, direção de arte, peças gráficas e consistência da marca.</p><span class="role">CRIAÇÃO</span></div>
+<div class="card team-card"><div class="avatar">WD</div><h3>Web & desenvolvimento</h3><p>Estrutura de sites, interfaces, responsividade e implementação técnica.</p><span class="role">TECNOLOGIA</span></div>
+<div class="card team-card"><div class="avatar">AV</div><h3>Audiovisual & motion</h3><p>Edição, animação, ritmo, composição e finalização de conteúdo.</p><span class="role">AUDIOVISUAL</span></div>
+<div class="card team-card"><div class="avatar">AT</div><h3>Atendimento & sucesso</h3><p>Briefings, alinhamento, relacionamento e acompanhamento do cliente.</p><span class="role">RELACIONAMENTO</span></div>
+<div class="card team-card"><div class="avatar">OP</div><h3>Operações & qualidade</h3><p>Organização de demandas, prazos, arquivos, validações e entregas.</p><span class="role">OPERAÇÕES</span></div>
+</div>
+<div class="section-row"><div><div class="eyebrow">COMO TRABALHAMOS EM CONJUNTO</div><h2 class="section-title">Responsabilidades conectadas.</h2></div></div>
+<div class="grid grid-3">
+<div class="card feature-card"><div class="feature-icon">01</div><h3>Uma direção definida</h3><p>As prioridades e os critérios do projeto são alinhados antes da execução.</p></div>
+<div class="card feature-card"><div class="feature-icon">02</div><h3>Especialidades integradas</h3><p>As áreas colaboram quando o projeto exige diferentes competências.</p></div>
+<div class="card feature-card"><div class="feature-icon">03</div><h3>Entrega coordenada</h3><p>Os materiais são revisados e organizados antes de serem disponibilizados.</p></div>
+</div>
+<div class="callout" style="margin-top:20px"><div><h3>Estrutura profissional, responsabilidades claras.</h3><p>Os integrantes reais e seus perfis serão adicionados quando estiverem definidos.</p></div><button class="btn" data-page="contato">FALAR COM A NEXUS</button></div>
+</section>
+
+<section class="page" id="page-solicitar">
+<div class="page-head"><div><div class="eyebrow">NOVO PROJETO</div><h1 class="page-title">Solicitar <em>orçamento.</em></h1><p class="page-desc">Apresente sua necessidade com o máximo de contexto possível. As respostas ajudam a entender o objetivo e preparar uma avaliação inicial mais precisa.</p></div><span class="pill">BRIEFING INICIAL</span></div>
+<div class="grid grid-2">
+<div class="card form-card">
+<form id="requestForm"><div class="form-grid">
+<div class="field"><label for="clientName">Nome completo ou empresa *</label><input id="clientName" required placeholder="Como podemos chamar você?"></div>
+<div class="field"><label for="clientContact">WhatsApp ou e-mail *</label><input id="clientContact" required placeholder="Seu melhor contato"></div>
+<div class="field"><label for="serviceType">Área de interesse *</label><select id="serviceType" required><option value="">Selecione uma categoria</option><option>Branding e identidade visual</option><option>Design gráfico</option><option>Edição de vídeos</option><option>Motion design</option><option>Desenvolvimento de sites</option><option>Presença digital</option><option>Thumbnails e capas</option><option>Comunidades e Discord</option><option>Produtos digitais</option><option>Projeto personalizado</option></select></div>
+<div class="field"><label for="budget">Investimento estimado</label><select id="budget"><option>Prefiro conversar</option><option>Até R$ 100</option><option>R$ 100 a R$ 300</option><option>R$ 300 a R$ 600</option><option>R$ 600 a R$ 1.000</option><option>Acima de R$ 1.000</option></select></div>
+<div class="field"><label for="deadline">Prazo desejado</label><select id="deadline"><option>Sem prazo definido</option><option>Até 3 dias</option><option>Até 1 semana</option><option>Até 15 dias</option><option>Até 30 dias</option><option>Prazo flexível</option></select></div>
+<div class="field"><label for="reference">Links e referências</label><input id="reference" placeholder="Site, perfil ou pasta (opcional)"></div>
+<div class="field"><label for="projectStage">Em que fase está?</label><select id="projectStage"><option>Ideia inicial</option><option>Projeto em andamento</option><option>Quero reformular algo existente</option><option>Preciso de uma entrega pontual</option></select></div>
+<div class="field"><label for="howFound">Como conheceu a Nexus?</label><select id="howFound"><option>Redes sociais</option><option>Indicação</option><option>Pesquisa na internet</option><option>Outro</option></select></div>
+<div class="field full"><label for="details">Conte sobre seu projeto *</label><textarea id="details" required placeholder="Qual é o objetivo? Para quem é? O que precisa ser criado? Existe alguma referência ou requisito importante?"></textarea></div>
+<div class="field full"><button class="btn" type="submit">ENVIAR BRIEFING INICIAL ↗</button><p class="form-hint">Seu briefing será enviado à equipe da NEXUS DIGITAL e receberá um protocolo para acompanhamento.</p></div>
+</div></form><div class="result" id="requestResult"></div>
+</div>
+<div class="grid" style="align-content:start">
+<div class="card pad"><div class="eyebrow">DEPOIS DO ENVIO</div><h3 class="section-title">O que acontece a seguir?</h3><div class="info-list" style="margin-top:15px">
+<div class="info-row"><div class="feature-icon">01</div><div><b>Registro do briefing</b><p>As informações são organizadas para consulta.</p></div></div>
+<div class="info-row"><div class="feature-icon">02</div><div><b>Análise da necessidade</b><p>O pedido é avaliado quanto a escopo e viabilidade.</p></div></div>
+<div class="info-row"><div class="feature-icon">03</div><div><b>Proposta personalizada</b><p>São definidos entregáveis, investimento e prazo estimado.</p></div></div>
+<div class="info-row"><div class="feature-icon">04</div><div><b>Aprovação e início</b><p>A produção começa após confirmação das condições.</p></div></div>
+</div></div>
+<div class="card pad"><div class="eyebrow">DICA PARA UM BOM BRIEFING</div><h3 class="section-title">Quanto mais contexto, melhor.</h3><p class="section-sub">Se possível, informe o público, o objetivo, o formato desejado, referências visuais, conteúdo disponível e o que considera uma boa entrega.</p></div>
+<div class="notice">Não envie senhas, dados bancários, documentos pessoais ou informações confidenciais neste formulário demonstrativo.</div>
+</div>
+</div>
+</section>
+
+<section class="page" id="page-acompanhar">
+<div class="page-head"><div><div class="eyebrow">ÁREA DO CLIENTE</div><h1 class="page-title">Acompanhar <em>projeto.</em></h1><p class="page-desc">Consulte o protocolo recebido após enviar seu briefing. As atualizações são sincronizadas com o painel da equipe.</p></div><span class="pill">CONSULTA LOCAL</span></div>
+<div class="grid grid-2">
+<div class="card form-card"><div class="eyebrow">CONSULTA DE PROTOCOLO</div><form id="trackForm"><div class="field"><label for="protocol">Número do protocolo</label><input id="protocol" placeholder="Ex.: NX-123456" required></div><button class="btn" style="margin-top:13px" type="submit">CONSULTAR ANDAMENTO ↗</button></form><div class="result" id="trackResult"></div></div>
+<div class="card pad"><div class="eyebrow">LEGENDA DE STATUS</div><h3 class="section-title">Etapas de acompanhamento.</h3><div class="info-list" style="margin-top:14px">
+<div class="info-row"><div><b>Recebido</b><p>O pedido foi registrado no sistema.</p></div></div><div class="info-row"><div><b>Em análise</b><p>As informações estão sendo avaliadas.</p></div></div><div class="info-row"><div><b>Em produção</b><p>A execução do escopo foi iniciada.</p></div></div><div class="info-row"><div><b>Em revisão</b><p>O material está em conferência ou ajustes.</p></div></div><div class="info-row"><div><b>Concluído</b><p>A entrega combinada foi finalizada.</p></div></div></div></div>
+</div>
+<div class="section-row"><div><div class="eyebrow">INFORMAÇÕES IMPORTANTES</div><h2 class="section-title">Sobre esta área.</h2></div></div>
+<div class="grid grid-3"><div class="card feature-card"><div class="feature-icon">01</div><h3>Protocolo individual</h3><p>Cada solicitação recebe um código demonstrativo para facilitar a consulta local.</p></div><div class="card feature-card"><div class="feature-icon">02</div><h3>Dados neste dispositivo</h3><p>Os registros ficam no armazenamento do navegador usado para o teste.</p></div><div class="card feature-card"><div class="feature-icon">03</div><h3>Integração futura</h3><p>Consulta real exigirá servidor, banco de dados e autenticação segura.</p></div></div>
+<div class="notice" style="margin-top:16px">O acompanhamento depende das atualizações registradas pela equipe no painel administrativo.</div>
+</section>
+
+<section class="page" id="page-sobre">
+<div class="page-head"><div><div class="eyebrow">A ESSÊNCIA DA MARCA</div><h1 class="page-title">Sobre a <em>NEXUS.</em></h1><p class="page-desc">A NEXUS DIGITAL nasce da conexão entre pensamento estratégico, linguagem visual e tecnologia. Nosso objetivo é transformar necessidades em projetos digitais claros, funcionais e bem apresentados.</p></div><span class="pill">NOSSA IDENTIDADE</span></div>
+<div class="hero" style="min-height:275px"><div class="hero-content"><span class="hero-kicker">NOSSA VISÃO</span><h1 style="font-size:clamp(35px,5vw,59px)">CONECTAR IDEIAS.<br><span>CRIAR POSSIBILIDADES.</span></h1><p>Queremos construir uma operação criativa que valorize planejamento, transparência, evolução constante e qualidade em cada detalhe.</p></div><div class="hero-stamp"><strong>N.</strong></div></div>
+<div class="grid grid-3" style="margin-top:15px">
+<div class="card feature-card"><div class="feature-icon">◈</div><h3>Missão</h3><p>Desenvolver soluções digitais criativas, úteis e alinhadas aos objetivos de cada projeto.</p></div>
+<div class="card feature-card"><div class="feature-icon">◎</div><h3>Visão</h3><p>Consolidar uma agência reconhecida por organização, consistência e evolução profissional.</p></div>
+<div class="card feature-card"><div class="feature-icon">✦</div><h3>Valores</h3><p>Responsabilidade, transparência, criatividade, respeito, colaboração e aprendizado.</p></div>
+</div>
+<div class="section-row"><div><div class="eyebrow">NOSSA FORMA DE PENSAR</div><h2 class="section-title">Princípios que orientam cada entrega.</h2></div></div>
+<div class="grid grid-2">
+<div class="card pad"><h3 class="section-title">Design com intenção</h3><p class="section-sub">Cada escolha visual precisa servir a uma mensagem, uma experiência ou um objetivo. Aparência e função caminham juntas.</p></div>
+<div class="card pad"><h3 class="section-title">Tecnologia acessível</h3><p class="section-sub">A solução deve ser compreensível, responsiva e adequada ao contexto de quem vai utilizá-la.</p></div>
+<div class="card pad"><h3 class="section-title">Comunicação transparente</h3><p class="section-sub">Alinhamos o que será feito, o que não está incluído e quais são as condições antes de iniciar.</p></div>
+<div class="card pad"><h3 class="section-title">Evolução contínua</h3><p class="section-sub">Aprendemos com cada processo para aprimorar métodos, organização e qualidade.</p></div>
+</div>
+<div class="section-row"><div><div class="eyebrow">SISTEMA VISUAL</div><h2 class="section-title">Uma identidade monocromática.</h2></div></div>
+<div class="grid grid-3">
+<div class="card pad"><div style="height:55px;border-radius:11px;background:#050608;border:1px solid #ffffff38"></div><b style="display:block;margin-top:12px;font-size:11px">PRETO PROFUNDO</b><span class="micro">#050608 · BASE</span></div>
+<div class="card pad"><div style="height:55px;border-radius:11px;background:#f3f5f7"></div><b style="display:block;margin-top:12px;font-size:11px">BRANCO PREMIUM</b><span class="micro">#F3F5F7 · DESTAQUE</span></div>
+<div class="card pad"><div style="height:55px;border-radius:11px;background:#9299a5"></div><b style="display:block;margin-top:12px;font-size:11px">CINZA TÉCNICO</b><span class="micro">#9299A5 · APOIO</span></div>
+</div>
+</section>
+
+<section class="page" id="page-contato">
+<div class="page-head"><div><div class="eyebrow">CENTRAL DE RELACIONAMENTO</div><h1 class="page-title">Contato & <em>suporte.</em></h1><p class="page-desc">Use esta área para preparar uma mensagem sobre serviços, orçamento, parcerias ou dúvidas. Os canais oficiais devem ser inseridos quando forem definidos.</p></div><span class="pill">FALE CONOSCO</span></div>
+<div class="grid grid-2">
+<div class="card pad"><div class="eyebrow">CANAIS OFICIAIS</div><h3 class="section-title">Vamos conectar nossos canais.</h3><p class="section-sub">Os campos abaixo são espaços reservados para os dados comerciais oficiais da NEXUS DIGITAL.</p>
+<div class="info-list" style="margin-top:17px">
+<div class="info-row"><div class="feature-icon">◉</div><div><b>WhatsApp comercial</b><p>Adicionar número e link oficial de atendimento.</p></div></div>
+<div class="info-row"><div class="feature-icon">✉</div><div><b>E-mail profissional</b><p>Adicionar endereço de contato da agência.</p></div></div>
+<div class="info-row"><div class="feature-icon">◎</div><div><b>Redes sociais</b><p>Adicionar perfis oficiais e canais de conteúdo.</p></div></div>
+<div class="info-row"><div class="feature-icon">◷</div><div><b>Horário de atendimento</b><p>Definir dias e horários em que a equipe responde.</p></div></div>
+</div></div>
+<div class="card form-card"><div class="eyebrow">MENSAGEM RÁPIDA</div><h3 class="section-title">Como podemos ajudar?</h3><form id="contactForm" style="margin-top:16px"><div class="form-grid">
+<div class="field full"><label for="contactName">Seu nome</label><input id="contactName" placeholder="Seu nome ou empresa"></div>
+<div class="field full"><label for="contactSubject">Assunto</label><select id="contactSubject"><option>Dúvida sobre serviços</option><option>Solicitação de orçamento</option><option>Portfólio e parcerias</option><option>Acompanhamento de projeto</option><option>Outro assunto</option></select></div>
+<div class="field full"><label for="contactMessage">Sua mensagem</label><textarea id="contactMessage" required placeholder="Escreva sua mensagem com os detalhes necessários..."></textarea></div>
+<div class="field full"><button class="btn" type="submit">PREPARAR MENSAGEM ↗</button><p class="form-hint">Sua mensagem será registrada para a equipe consultar no painel administrativo.</p></div>
+</div></form><div class="result" id="contactResult"></div></div>
+</div>
+<div class="section-row"><div><div class="eyebrow">CENTRAL DE AJUDA</div><h2 class="section-title">Perguntas frequentes.</h2><p class="section-sub">Respostas iniciais para as dúvidas mais comuns.</p></div></div>
+<div class="faq"><button type="button">Como solicito um orçamento? <span>＋</span></button><p>Acesse “Solicitar orçamento”, preencha o briefing e descreva o que precisa. A equipe deverá avaliar o pedido e apresentar uma proposta antes de qualquer contratação.</p></div>
+<div class="faq"><button type="button">O envio do formulário confirma a contratação? <span>＋</span></button><p>Não. O formulário é uma manifestação inicial de interesse. A contratação depende de análise, proposta, aprovação e confirmação das condições.</p></div>
+<div class="faq"><button type="button">Como acompanho meu projeto? <span>＋</span></button><p>Use a área “Acompanhar projeto” com o protocolo gerado nesta mesma instalação do navegador. A consulta online real ainda precisa ser implementada.</p></div>
+<div class="faq"><button type="button">Os serviços têm preço fixo? <span>＋</span></button><p>Os valores dependem do escopo, complexidade, prazo e entregáveis. Uma proposta individual deve apresentar as condições antes do início.</p></div>
+<div class="faq"><button type="button">Posso solicitar algo que não está no catálogo? <span>＋</span></button><p>Sim. Descreva a necessidade no formulário de orçamento. A possibilidade de execução será avaliada conforme a capacidade e a disponibilidade da agência.</p></div>
+<div class="faq"><button type="button">A Nexus já possui atendimento automático? <span>＋</span></button><p>Não nesta versão. Os formulários são demonstrativos e ainda não estão conectados a e-mail, WhatsApp ou painel administrativo.</p></div>
+</section>
+<footer class="footer"><span>© <span id="year"></span> NEXUS DIGITAL · TODOS OS DIREITOS RESERVADOS</span><span>ESTRATÉGIA · DESIGN · TECNOLOGIA</span></footer>
+</main>
+</div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+const SUPABASE_URL='https://vimablnzeinhefmnyrms.supabase.co';
+const SUPABASE_KEY='sb_publishable_m-W-oeVybFAF71P-CmBvdA_1qV5q1d7';
+const nexusDb=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+const pages=[...document.querySelectorAll('.page')];
+const navButtons=[...document.querySelectorAll('[data-page]')];
+const sidebar=document.getElementById('sidebar');
+const menuToggle=document.getElementById('menuToggle');
+function showPage(name){
+ const target=document.getElementById('page-'+name); if(!target)return;
+ pages.forEach(p=>p.classList.toggle('active',p===target));
+ document.querySelectorAll('.nav-btn').forEach(b=>b.classList.toggle('active',b.dataset.page===name));
+ if(sidebar)sidebar.classList.remove('open'); if(menuToggle)menuToggle.textContent='☰';
+ window.scrollTo({top:0,behavior:'smooth'});
+}
+navButtons.forEach(b=>b.addEventListener('click',e=>{e.preventDefault();showPage(b.dataset.page)}));
+if(menuToggle)menuToggle.addEventListener('click',()=>{sidebar.classList.toggle('open');menuToggle.textContent=sidebar.classList.contains('open')?'×':'☰'});
+document.querySelectorAll('.faq button').forEach(b=>b.addEventListener('click',()=>{b.parentElement.classList.toggle('open');b.querySelector('span').textContent=b.parentElement.classList.contains('open')?'−':'＋'}));
+const year=document.getElementById('year'); if(year)year.textContent=new Date().getFullYear();
+function showResult(id,msg,ok=true){const el=document.getElementById(id);el.style.display='block';el.textContent=msg;el.style.borderColor=ok?'#777':'#a55';}
+const requestForm=document.getElementById('requestForm');
+if(requestForm)requestForm.addEventListener('submit',async e=>{
+ e.preventDefault(); const btn=requestForm.querySelector('[type="submit"]'); btn.disabled=true; btn.textContent='ENVIANDO...';
+ const protocol='NX-'+Math.floor(100000+Math.random()*900000);
+ const payload={
+  protocol, name:document.getElementById('clientName').value.trim(),
+  contact:document.getElementById('clientContact').value.trim(),
+  service:document.getElementById('serviceType').value,
+  budget:document.getElementById('budget').value,
+  deadline:document.getElementById('deadline').value,
+  reference:document.getElementById('reference').value.trim(),
+  stage:document.getElementById('projectStage').value,
+  source:document.getElementById('howFound').value,
+  details:document.getElementById('details').value.trim(),
+  status:'Recebido'
+ };
+ const {error}=await nexusDb.from('nexus_leads').insert(payload);
+ btn.disabled=false;btn.textContent='ENVIAR BRIEFING INICIAL ↗';
+ if(error){showResult('requestResult','Não foi possível enviar agora. Tente novamente em instantes. Código: '+error.code,false);return;}
+ showResult('requestResult','Briefing enviado com sucesso! Seu protocolo é '+protocol+'. Guarde esse código para acompanhar o pedido.');
+ document.getElementById('protocol').value=protocol;requestForm.reset();
+});
+const trackForm=document.getElementById('trackForm');
+if(trackForm)trackForm.addEventListener('submit',async e=>{
+ e.preventDefault();const code=document.getElementById('protocol').value.trim().toUpperCase();
+ const {data,error}=await nexusDb.rpc('track_nexus_lead',{p_protocol:code});
+ const box=document.getElementById('trackResult');box.style.display='block';box.textContent='';
+ const record=Array.isArray(data)?data[0]:data;
+ if(error||!record){showResult('trackResult','Protocolo não encontrado. Confira o código e tente novamente.',false);return;}
+ const lines=[['Protocolo',record.protocol],['Serviço',record.service],['Status',record.status],['Recebido em',new Date(record.created_at).toLocaleString('pt-BR')]];
+ const b=document.createElement('b');b.textContent='Solicitação localizada';box.appendChild(b);
+ lines.forEach(([k,v])=>{const p=document.createElement('p');p.style.marginTop='6px';p.textContent=k+': '+(v||'—');box.appendChild(p)});
+});
+const contactForm=document.getElementById('contactForm');
+if(contactForm)contactForm.addEventListener('submit',async e=>{
+ e.preventDefault();const btn=contactForm.querySelector('[type="submit"]');btn.disabled=true;
+ const payload={name:document.getElementById('contactName').value.trim()||'Visitante',subject:document.getElementById('contactSubject').value,message:document.getElementById('contactMessage').value.trim()};
+ const {error}=await nexusDb.from('nexus_messages').insert(payload);btn.disabled=false;
+ showResult('contactResult',error?'Não foi possível enviar a mensagem. Tente novamente.':'Mensagem enviada para a equipe da NEXUS DIGITAL.',!error);
+ if(!error)contactForm.reset();
+});
+</script>
+
+</body>
+</html>
