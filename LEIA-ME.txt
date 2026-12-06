@@ -1,0 +1,8 @@
+NEXUS DIGITAL — SITE + PAINEL
+
+Abra admin.html e crie a conta principal usando mucarz7x@gmail.com.
+Crie uma NOVA senha com pelo menos 12 caracteres e confirme-a.
+Se a conta antiga estiver causando erro, use “Não consigo entrar — reconfigurar acesso”.
+Essa opção apaga somente a conta proprietária e membros da equipe deste navegador; preserva projetos e solicitações.
+
+LIMITAÇÃO: é uma demonstração local. Contas não sincronizam entre aparelhos e não são protegidas por autenticação de servidor. Não use senhas reais ou informações confidenciais. Para produção é necessário backend, banco de dados e autenticação segura.
